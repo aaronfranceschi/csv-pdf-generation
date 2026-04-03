@@ -1,0 +1,117 @@
+<!--
+  Two separate HTML documents in one file.
+  generatePdf.js renders each to PDF and merges them.
+  First doc = cover + feature quote page. Second doc = articles + bio.
+  Build: node generatePdf.js (reads sample-data.csv or path on CLI; one PDF per CSV row → output/{Interview Guest}.pdf)
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cover</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body class="pdf-cover">
+  <main class="document">
+    <section class="page page-cover" aria-label="Cover page">
+      <div class="cover-card">
+        <div class="cover-card-band"></div>
+        <figure class="cover-card-portrait-frame">
+          <img src="{{headshot_image_url}}" alt="{{name}}" class="cover-card-portrait" />
+        </figure>
+        <div class="cover-card-content">
+          <h1 class="cover-card-name">{{name}}</h1>
+          <p class="cover-card-role">{{title}}</p>
+          <p class="cover-card-company">{{company}}</p>
+          <p class="cover-card-summary">{{summary}}</p>
+        </div>
+      </div>
+      <footer class="footer footer-cover">
+        <img src="./assets/company-mark.png" alt="Company logo" class="footer-logo footer-logo-left" />
+        <img src="./assets/cio-mastermind-logo.svg" alt="CIO Mastermind logo" class="footer-logo footer-logo-right" />
+      </footer>
+    </section>
+
+    <section class="page page-quote" aria-label="Feature quote page">
+      <div class="quote-panel">
+        <blockquote class="quote-panel-text"><span class="quoted-print">{{feature_quote}}</span></blockquote>
+      </div>
+    </section>
+  </main>
+
+</body>
+
+</html>
+
+<!-- pdf:template:content -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body class="pdf-content">
+  <main class="document document-content">
+    <section class="content-flow" aria-label="Editorial content">
+      {{#articles}}
+      <article class="article">
+        <h2 class="article-title">{{article_title}}</h2>
+        <div class="article-body">
+          {{article_body}}
+        </div>
+      </article>
+      {{/articles}}
+      {{#include_after_quote_article}}
+      <article class="article article-after-quote">
+        <h2 class="article-title article-after-quote-title">{{after_quote_article_title}}</h2>
+        <div class="article-body">
+          {{after_quote_article_body}}
+        </div>
+      </article>
+      {{/include_after_quote_article}}
+    </section>
+
+    <section class="page page-printed page-closing" aria-label="Bio and closing page">
+      <section class="bio-panel">
+        <div class="bio-panel-content">
+          <h2 class="bio-panel-name">{{name}}</h2>
+          <div class="rich-text">{{bio}}</div>
+        </div>
+        <figure class="bio-panel-portrait-frame">
+          <img src="{{headshot_image_url}}" alt="{{name}}" class="bio-panel-portrait" />
+        </figure>
+      </section>
+      <hr class="closing-divider" aria-hidden="true" />
+      <section class="featured-callout" aria-labelledby="featured-callout-heading">
+        <h2 id="featured-callout-heading" class="featured-callout-heading">
+          Featured in the CIO Mastermind Leadership Series
+        </h2>
+        <div class="featured-callout-body rich-text">
+          <p>
+            This conversation is part of an ongoing leadership series focused on how CIOs and senior technology
+            executives set direction, build teams, and deliver outcomes in complex environments.
+            Each installment highlights practical lessons from leaders who have navigated real trade-offs between
+            innovation, risk, and operational excellence.
+          </p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+</body>
+
+</html>

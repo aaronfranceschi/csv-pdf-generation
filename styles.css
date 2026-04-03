@@ -1,0 +1,500 @@
+:root {
+  --page-width: 612px;
+  --page-height: 792px;
+  --cover-page-padding: 50px 50px 42px 50px;
+  --pdf-margin-top: 50px;
+  --pdf-margin-right: 50px;
+  --pdf-margin-bottom: 90px;
+  --pdf-margin-left: 50px;
+  --page-content-width: 512px;
+  --page-content-printable-height: 652px;
+  --page-bg: #fff;
+  --panel-bg: #ececec;
+  --brand-navy: #19194b;
+  --brand-primary: var(--brand-navy);
+  --featured-callout-bg: #19194b33;
+  --text-primary: #000;
+  --text-on-dark: #fff;
+  --text-line-height: 130%;
+}
+
+/* Letter-sized sheet; margins on `content` match body padding in screen preview */
+@page cover {
+  size: 612px 792px;
+  margin: 0;
+}
+
+@page content {
+  size: 612px 792px;
+  margin: var(--pdf-margin-top) var(--pdf-margin-right) var(--pdf-margin-bottom) var(--pdf-margin-left);
+}
+
+@page {
+  size: 612px 792px;
+  margin: 0;
+}
+
+body.pdf-cover {
+  page: cover;
+}
+
+body.pdf-content {
+  page: content;
+}
+
+.document-content .content-flow {
+  break-before: auto;
+}
+
+/* Screen: match @page content inset so line lengths / reflow match the PDF (same px fonts feel consistent). */
+body.pdf-content .document.document-content {
+  box-sizing: border-box;
+  width: var(--page-width);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: var(--pdf-margin-top) var(--pdf-margin-right) 0 var(--pdf-margin-left);
+}
+
+body.pdf-content .content-flow,
+body.pdf-content .page {
+  width: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html,
+body {
+  font-family: Roboto, sans-serif;
+  color: var(--text-primary);
+  background: #fff;
+}
+
+.document,
+.page {
+  width: var(--page-width);
+}
+
+.page {
+  height: var(--page-height);
+  background: var(--page-bg);
+  position: relative;
+  padding: 0;
+  break-after: page;
+  overflow: hidden;
+}
+
+.page:last-of-type {
+  break-after: auto;
+}
+
+body.pdf-cover .page-cover {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: var(--cover-page-padding);
+  height: var(--page-height);
+  min-height: var(--page-height);
+  overflow: hidden;
+}
+
+.page-cover .cover-card {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.page-cover .footer.footer-cover {
+  position: relative;
+  flex: 0 0 auto;
+  z-index: 5;
+}
+
+.rich-text {
+  font-size: 10px;
+  line-height: var(--text-line-height);
+  color: var(--text-primary);
+  font-weight: 300;
+}
+
+.rich-text p,
+.rich-text ul,
+.rich-text ol,
+.rich-text blockquote {
+  margin: 0 0 15px;
+  font-weight: 300;
+}
+
+.rich-text> :last-child {
+  margin-bottom: 0;
+}
+
+.rich-text ul,
+.rich-text ol {
+  padding-left: 18px;
+}
+
+.rich-text strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.cover-card {
+  width: 100%;
+  background: var(--panel-bg);
+  position: relative;
+}
+
+.cover-card-band {
+  height: 217px;
+  background: var(--brand-navy);
+}
+
+.cover-card-portrait-frame {
+  top: 40px;
+  left: 50%;
+  width: 252px;
+  height: 252px;
+  position: absolute;
+  margin: 0;
+  transform: translateX(-50%);
+  overflow: hidden;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+}
+
+.cover-card-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover-card-content {
+  padding: 103px 68px 20px;
+  text-align: center;
+}
+
+.cover-card-name {
+  margin: 0;
+  color: var(--brand-navy);
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.cover-card-role {
+  margin-top: 7px;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 13%;
+  text-transform: uppercase;
+}
+
+.cover-card-company {
+  margin: 16px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.cover-card-summary {
+  margin: 16px 0 36px 0;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: var(--text-line-height);
+}
+
+.page-quote {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--page-bg);
+}
+
+.quote-panel {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+  max-width: var(--page-content-width);
+  margin: 50px;
+  background: var(--brand-navy);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.quote-panel-text {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 68px;
+  text-align: center;
+  font-size: 34px;
+  line-height: var(--text-line-height);
+  font-weight: 300;
+  color: var(--text-on-dark);
+  border: 0;
+}
+
+/* Feature + secondary pull quotes: marks always print (PDF-safe open/close-quote) */
+.quoted-print {
+  quotes: "\201C" "\201D";
+}
+.quoted-print::before {
+  content: open-quote;
+}
+.quoted-print::after {
+  content: close-quote;
+}
+.quoted-print:empty {
+  display: none;
+}
+
+.content-flow {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  break-before: page;
+  position: relative;
+  page: auto;
+}
+
+.article {
+  margin: 0 0 18px;
+}
+
+.article-title {
+  margin-bottom: 8px;
+  font-size: 27px;
+  line-height: 130%;
+  font-weight: 900;
+  color: var(--text-primary);
+  break-after: avoid;
+  break-inside: avoid;
+  orphans: 2;
+  widows: 2;
+}
+
+.content-flow .article:first-child .article-title {
+  margin-top: 0;
+}
+
+.article-body {
+  font-size: 10px;
+  font-weight: 300;
+  line-height: 130%;
+  color: var(--text-primary);
+  margin-bottom: 28px;
+}
+
+.article-body p,
+.article-body ul,
+.article-body ol,
+.article-body blockquote {
+  margin: 0 0 8px;
+}
+
+.article-body p {
+  orphans: 3;
+  widows: 3;
+}
+
+.article-body p:first-of-type {
+  break-before: avoid;
+}
+
+/* Post Body <h2> — same scale as .article-title (not a small subheading) */
+.article-body h2 {
+  margin: 22px 0 8px;
+  font-size: 27px;
+  line-height: 130%;
+  font-weight: 900;
+  color: var(--text-primary);
+  break-after: avoid;
+  break-inside: avoid;
+}
+
+.article-body h2:first-child {
+  margin-top: 0;
+}
+
+.article-after-quote-title:empty {
+  display: none;
+}
+
+/* Secondary pull quote injected before last <h2> inside main article body */
+.article-body>.pull-quote {
+  margin: 22px 0;
+}
+
+.pull-quote {
+  margin: 18px 0;
+  padding: 36px 50px;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: var(--text-line-height);
+  background: var(--brand-navy);
+  color: #fff;
+  break-inside: avoid;
+}
+
+.pull-quote:empty {
+  display: none;
+}
+
+.page-closing {
+  padding-bottom: 40px;
+  break-before: page;
+}
+
+.bio-panel {
+  background: var(--panel-bg);
+  padding: 26px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.bio-panel-content {
+  flex: 1 1 auto;
+}
+
+.bio-panel-name {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.bio-panel-portrait-frame {
+  margin-right: 3px;
+  overflow: hidden;
+  min-width: 120px;
+  height: 120px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.bio-panel-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.closing-divider {
+  border: 0;
+  border-top: 1px solid #000;
+  margin: 47px 0 40px;
+  width: 100%;
+  height: 0;
+}
+
+.featured-callout {
+  background: var(--featured-callout-bg);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  padding: 32px;
+  text-align: center;
+}
+
+.featured-callout-heading {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 110%;
+  text-transform: uppercase;
+  letter-spacing: 7%;
+  text-align: center;
+}
+
+.featured-callout-body {
+  margin: 0;
+  line-height: var(--text-line-height);
+  text-align: center;
+}
+
+.footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  z-index: 2;
+}
+
+.footer-cover {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 73px;
+  padding-top: 15px;
+}
+
+.footer-logo {
+  display: block;
+}
+
+.footer-logo-left {
+  width: 76px;
+  height: 73px;
+}
+
+.footer-logo-right {
+  width: 89px;
+  height: 49px;
+}
+
+@media print {
+
+  html,
+  body,
+  .document,
+  .page,
+  .content-flow {
+    width: auto !important;
+  }
+
+  body.pdf-content .document.document-content {
+    padding: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+
+  html {
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+
+  body.pdf-cover .page {
+    height: auto;
+    min-height: var(--page-height);
+  }
+
+  body.pdf-cover .page-cover {
+    height: var(--page-height);
+    min-height: var(--page-height);
+  }
+
+  body.pdf-content .page {
+    height: auto;
+  }
+
+  body.pdf-content .page-printed {
+    min-height: var(--page-content-printable-height);
+  }
+}
