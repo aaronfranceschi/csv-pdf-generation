@@ -1,6 +1,6 @@
-# HTML/CSS Template -> PDF
+# Interview PDFs
 
-Renders `template.html` with data from `sample-data.json`, prints two Letter-sized PDFs with headless Chromium, merges them into **`output.pdf`**.
+CSV-driven **Letter** PDFs from `template.html`: cover, article, and bio merged into one file per interview row. Rendering uses headless Chromium (Playwright); PDFs are merged with **pdf-lib**.
 
 ## Setup
 
@@ -9,36 +9,53 @@ npm install
 npx playwright install chromium
 ```
 
-## Build
+## Web app (Next.js)
 
 ```bash
-npm run build
+npm run dev
 ```
 
-Same as `node generatePdf.js`. The final file is **`output.pdf`** in the project root. Temporary HTML and intermediate PDFs are removed after a successful run.
+Open [http://localhost:3000](http://localhost:3000). Upload a CSV or run **Generate** to use the default `sample-data.csv`. PDFs are written under `output/` and listed after each successful run.
 
-## Customize content
+```bash
+npm run build   # production Next.js build
+npm start       # production server (after build)
+```
 
-Edit **`sample-data.json`**:
+## CLI (no UI)
 
-- Top-level fields map to placeholders like `{{name}}`, `{{feature_quote}}`, `{{bio}}`, etc.
-- **`articles`** is an array; each item becomes one `<article>` with `article_title`, `article_body` (HTML string), and optional `secondary_pull_quote`. Empty pull quotes are omitted automatically.
+```bash
+npm run generate-pdfs
+```
+
+Same as `node generatePdf.js`. Reads `sample-data.csv` unless you pass another path:
+
+```bash
+node generatePdf.js path/to/export.csv
+```
+
+One PDF per data row, named from the **Interview Guest** column, saved under **`output/`**. Temporary HTML and intermediate PDFs are removed after a successful run.
+
+## CSV columns
+
+The pipeline expects export-style columns (see `sample-data.csv`), including **Interview Guest**, **Job Title**, **Company**, **Main Image**, **Pull Quote Primary**, **Post Body**, **Bio**, etc. Rows map to template placeholders and `generatePdf.js` (`csvRowToData`).
 
 ## Template
 
-**`template.html`** contains **two** HTML documents in one file, separated by:
+**`template.html`** holds **two** HTML documents in one file, separated by:
 
 ```html
 <!-- pdf:template:content -->
 ```
 
-The first part is the cover and feature-quote pages; the second is articles plus the bio page. Styles live in **`styles.css`**; assets under **`assets/`**.
+Cover and feature quote first; articles and bio second. Styles: **`styles.css`**. Shared images: **`assets/`**.
 
 ## Use from code
 
 ```js
 const { generatePdf } = require("./generatePdf");
-const myData = require("./sample-data.json"); // or build your own object
 
-generatePdf(myData).catch(console.error);
+await generatePdf(dataObject, "output/My Guest.pdf");
 ```
+
+Build `dataObject` in the same shape as `csvRowToData` in `generatePdf.js` (or read rows from CSV with `loadCsvRows` / `csvRowToData`).
